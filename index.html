@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
@@ -11,12 +12,14 @@
   <title>ARマーカ認識テスト</title>
 
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
   <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.8/aframe/build/aframe-ar.js"></script>
 
   <style>
     html,
     body {
       margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -26,32 +29,48 @@
       position: fixed;
       top: 20px;
       left: 20px;
+
       width: 56px;
       height: 56px;
+
       display: flex;
       align-items: center;
       justify-content: center;
+
       background: rgba(15, 23, 42, 0.75);
       color: white;
+
       border-radius: 50%;
+
       font-size: 30px;
       font-weight: bold;
       text-decoration: none;
+
       z-index: 9999;
+    }
+
+    #backButton:active {
+      transform: scale(0.95);
+      background: rgba(15, 23, 42, 0.9);
     }
 
     #status {
       position: fixed;
       bottom: 40px;
       left: 50%;
+
       transform: translateX(-50%);
+
       background: red;
       color: white;
+
       padding: 15px 25px;
       border-radius: 10px;
+
       font-size: 20px;
       font-weight: bold;
       white-space: nowrap;
+
       z-index: 99999;
     }
   </style>
@@ -70,17 +89,23 @@
     renderer="antialias: true; alpha: true;"
     arjs="
       sourceType: webcam;
-      videoTexture: true;
+      sourceWidth: 640;
+      sourceHeight: 480;
+      displayWidth: 640;
+      displayHeight: 480;
+      videoTexture: false;
       debugUIEnabled: false;
       detectionMode: mono;
       patternRatio: 0.5;
     "
   >
+
     <a-marker
       id="myMarker"
       preset="hiro"
+      smooth="false"
       emitevents="true"
-      >
+    >
 
       <a-box
         position="0 0.5 0"
@@ -102,13 +127,11 @@
     marker.addEventListener("markerFound", () => {
       statusText.textContent = "マーカ認識成功";
       statusText.style.background = "green";
-      console.log("Marker Found");
     });
 
     marker.addEventListener("markerLost", () => {
       statusText.textContent = "マーカ未認識";
       statusText.style.background = "red";
-      console.log("Marker Lost");
     });
   </script>
 
